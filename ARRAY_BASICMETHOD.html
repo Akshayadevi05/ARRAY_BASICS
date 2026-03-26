@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Array Practice</title>
+    <style>
+        body {
+            font-family: Verdana;
+            padding: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Array Operations </h2>
+
+    <p><strong>Items List:</strong> <span id="listDisplay"></span></p>
+
+    <button onclick="insertEnd()">Add Item (push)</button>
+    <button onclick="deleteEnd()">Remove Last (pop)</button>
+    <button onclick="insertStart()">Add First (unshift)</button>
+    <button onclick="deleteStart()">Remove First (shift)</button>
+    <button onclick="showItems()">Display using for loop</button>
+
+    <div id="result"></div>
+
+    <script>
+        let items = ["Pen", "Book", "Pencil"];
+
+        function refreshList() {
+            document.getElementById("listDisplay").innerText = items.join(" | ");
+        }
+
+        // push
+        function insertEnd() {
+            items.push("Eraser");
+            document.getElementById("result").innerText = "Added Eraser at end";
+            refreshList();
+        }
+
+        // pop
+        function deleteEnd() {
+            let removedItem = items.pop();
+            document.getElementById("result").innerText = "Removed: " + removedItem;
+            refreshList();
+        }
+
+        // unshift
+        function insertStart() {
+            items.unshift("Marker");
+            document.getElementById("result").innerText = "Added Marker at beginning";
+            refreshList();
+        }
+
+        // shift
+        function deleteStart() {
+            let removedItem = items.shift();
+            document.getElementById("result").innerText = "Removed: " + removedItem;
+            refreshList();
+        }
+
+        // for loop display
+        function showItems() {
+            let outputText = "Items in list:<br>";
+            for (let i = 0; i < items.length; i++) {
+                outputText += items[i] + "<br>";
+            }
+            document.getElementById("result").innerHTML = outputText;
+        }
+
+        // initial load
+        refreshList();
+    </script>
+
+</body>
+
+</html>
